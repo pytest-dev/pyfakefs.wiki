@@ -49,7 +49,8 @@ import os
 import unittest
 import fake_filesystem_unittest
 # The module under test is pyfakefs.example
-import example```
+import example
+```
 
 `example_test.py` defines `load_tests()`, which runs the doctests in `example.py`:
 
@@ -57,7 +58,8 @@ import example```
 
 def load_tests(loader, tests, ignore):
 '''Load the pyfakefs/example.py doctest tests into unittest.'''
-return fake_filesystem_unittest.load_doctests(loader, tests, ignore, example)```
+return fake_filesystem_unittest.load_doctests(loader, tests, ignore, example)
+```
 
 Everything, including all imported modules and the test, is stubbed out with the fake filesystem.  Thus you can use familiar file functions like `os.mkdir()` as part of your test fixture and they too will operate on the fake file system.
 
@@ -85,7 +87,8 @@ self.assertFalse(os.path.exists('/test/file.txt'))
 example.create_file('/test/file.txt')
 self.assertTrue(os.path.exists('/test/file.txt'))
 
-...```
+...
+```
 
 Add `self.setUpPyfakefs()` in `setUp()` and `self.tearDownPyfakefs()` in `tearDown()`.  Write your tests as usual.  The file manipulation methods appearing in your test will operate on the fake file system.
 
@@ -96,5 +99,6 @@ Add `self.setUpPyfakefs()` in `setUp()` and `self.tearDownPyfakefs()` in `tearDo
 
 self.fs.CreateFile('/test/lots/of/nonexistent/directories/ad/nauseum/full.txt',
 contents='First line\n'
-'Second Line\n')```
+'Second Line\n')
+```
 
