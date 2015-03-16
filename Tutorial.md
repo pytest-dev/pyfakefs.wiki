@@ -1,41 +1,4 @@
-# pyfakefs
-pyfakefs implements a fake file system that mocks the Python file system modules.
-Using pyfakefs, your tests operate on a fake file system in memory without
-touching the real disk.  The software under test requires no modification to
-work with pyfakefs.
-
-## Installation
-
-### Prerequisites
-pyfakefs works with Python 2.6 and above.  The mox package is required.  This code
-is tested with Python 2.7.1 and 2.7.5.
-
-### PyPi
-pyfakefs project is hosted on PyPi and can be installed:
-
-```bash
-pip install pyfakefs
-```
-
-## History
-pyfakefs.py was initially developed at Google by Mike Bland as a modest fake
-implementation of core Python modules.  It was introduced to all of Google
-in September 2006. Since then, it has been enhanced to extend its
-functionality and usefulness.  At Google alone, pyfakefs is used in over 2,000
-Python tests.
-
-pyfakefs was released to the public in 2011 as Google Code project
-[pyfakefs](http://code.google.com/p/pyfakefs/).  Fork
-[jmcgeheeiv-pyfakefs](http://code.google.com/p/jmcgeheeiv-pyfakefs/)
-added direct support for [unittest](http://docs.python.org/2/library/unittest.html)
-and [doctest](http://docs.python.org/2/library/doctest.html).
-
-[After the shutdown of Google Code was announced,](http://google-opensource.blogspot.com/2015/03/farewell-to-google-code.html)
-all three Google Code projects are merged together here on GitHub as pyfakefs.  
-
-## Tutorial
-
-The source code contains two files that show an example of software under test and unit test for it:
+The pyfakefs source code contains two files that show an example of software under test and unit test for it:
 
   * `example.py` is the software under test.  In production, it uses the real file system.
   * `example_test.py` tests `example.py`.  During testing, the pyfakefs fake file system is used.
@@ -133,10 +96,4 @@ Add `self.setUpPyfakefs()` in `setUp()` and `self.tearDownPyfakefs()` in `tearDo
 self.fs.CreateFile('/test/lots/of/nonexistent/directories/ad/nauseum/full.txt',
 contents='First line\n'
 'Second Line\n')```
-
-## History
-
-This example is based on a suggestion from David Baird in issue pyfakefs:22.
-
-The original [pyfakefs](https://code.google.com/p/pyfakefs/) code is unchanged.  A pull request to pyfakefs would make more sense than a clone, but  [pull requests are not implemented on Google Code](https://code.google.com/p/support/issues/detail?id=4753).
 
