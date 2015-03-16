@@ -93,7 +93,7 @@ self.assertTrue(os.path.exists('/test/file.txt'))
 Add `self.setUpPyfakefs()` in `setUp()` and `self.tearDownPyfakefs()` in `tearDown()`.  Write your tests as usual.  The file manipulation methods appearing in your test will operate on the fake file system.
 
 ### `fs` Reference to the Fake File System
-`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attrbutes, the most useful of which os `CreateFile()`.  It creates directories as required and adds content to the file, all in one convenient method:
+`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attrbutes, the most useful of which is `CreateFile()`.  It creates directories as required and adds content to the file, all in one convenient method:
 
 ```python
 
