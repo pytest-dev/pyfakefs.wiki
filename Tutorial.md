@@ -32,7 +32,8 @@ True
 '''
 with open(path, 'w') as f:
 f.write("This is test file '{}'.\n".format(path))
-f.write("It was created using the open() function.\n")```
+f.write("It was created using the open() function.\n")
+```
 
 No functional code in `example.py` even hints at a fake file system.  In production, `create_file()` invokes the real file functions `open()` and `write()`.
 
