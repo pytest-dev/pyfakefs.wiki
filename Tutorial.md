@@ -1,7 +1,8 @@
 The pyfakefs source code contains two files that show an example of software under test and unit test for it:
 
   * `example.py` is the software under test.  In production, it uses the real file system.
-  * `example_test.py` tests `example.py`.  During testing, the pyfakefs fake file system is used.
+  * `example_test.py` tests `example.py`.  During testing, the pyfakefs fake file system is used
+    by`example_test.py` and `example.py` alike.
 
 ### Software Under Test
 
