@@ -53,6 +53,8 @@ import fake_filesystem_unittest
 import example
 ```
 
+#### Doctests
+
 `example_test.py` defines `load_tests()`, which runs the doctests in `example.py`:
 
 ```python
@@ -63,6 +65,8 @@ return fake_filesystem_unittest.load_doctests(loader, tests, ignore, example)
 ```
 
 Everything, including all imported modules and the test, is stubbed out with the fake filesystem.  Thus you can use familiar file functions like `os.mkdir()` as part of your test fixture and they too will operate on the fake file system.
+
+#### Unit Test Class
 
 Next comes the `unittest` test class.  This class is derived from `fake_filesystem_unittest.TestCase`, which is in turn derived from `unittest.TestClass`:
 
@@ -92,10 +96,10 @@ self.assertTrue(os.path.exists('/test/file.txt'))
 ...
 ```
 
-Add `self.setUpPyfakefs()` in `setUp()` and `self.tearDownPyfakefs()` in `tearDown()`.  Write your tests as usual.  The file manipulation methods appearing in your test will operate on the fake file system.
+Just add `self.setUpPyfakefs()` in `setUp()`.  You need add nothing to `tearDown()`.  Write your tests as usual.  From `self.setUpPyfakefs()` to the end of your `tearDown()` method, all file operations will use the fake file system.
 
 ### `fs` Reference to the Fake File System
-`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attrbutes, the most useful of which is `CreateFile()`.  It creates directories as required and adds content to the file, all in one convenient method:
+`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attrbutes.  The most useful of these is `CreateFile()`.  It creates directories as required and adds content to the file, all in one convenient method:
 
 ```python
 
@@ -103,4 +107,3 @@ self.fs.CreateFile('/test/lots/of/nonexistent/directories/ad/nauseum/full.txt',
 contents='First line\n'
 'Second Line\n')
 ```
-
