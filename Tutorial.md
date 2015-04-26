@@ -74,7 +74,8 @@ def setUp(self):
 self.setUpPyfakefs()
 
 def tearDown(self):
-self.tearDownPyfakefs()
+# It is no longer necessary to add self.tearDownPyfakefs()
+pass
 
 def test_create_file(self):
 '''Test example.create_file()'''
