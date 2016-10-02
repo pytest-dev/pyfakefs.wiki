@@ -36,7 +36,7 @@ Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakef
 
 Wait until Travis says your pull request passes the tests.
 
-Returning to your local computer.  If necessary, set up for PyPi according to this [article on releasing to PyPi](http://peterdowns.com/posts/first-time-with-pypi.html).
+Return to your local computer.  If necessary, set up for PyPi according to this [article on releasing to PyPi](http://peterdowns.com/posts/first-time-with-pypi.html).
 
 As stated in the above article, first perform a test release:
 ```
@@ -51,4 +51,4 @@ python setup.py register -r pypi
 python setup.py sdist upload -r pypi
 ```
 
-Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).
+Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine it for some representative change present only in the new release.
