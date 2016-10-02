@@ -6,7 +6,7 @@ The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs
 
 Decide a new version "M.mm" according to [semantic versioning](http://semver.org/).
 
-Clone or pull pyfakefs to your local computer.  Check out a new branch `version-M.mm`.
+On your local computer, clone or pull [pyfakefs](https://github.com/jmcgeheeiv/pyfakefs).  Check out a new branch `version-M.mm`.
 
 Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version number.
 
@@ -19,18 +19,26 @@ Git add, commit.  Tag the commit with the version:
 ```
 git tag vM.mm    # Where M.mm is your version
 ```
-If you have to re-do the above, move the tag to the new commit using the `-f` flag:
+If you have to add a commit because you re-did something, move the
+tag to the new commit using the `-f` flag:
 ```
+# Needed only if you want to move a tag
 git tag -f vM.mm    # Where M.mm is your version
+git push --follow-tags
 ```
 
-, push your branch to GitHub
+Push your branch to GitHub:
+```
+git push origin version-M.mm
+```
 
 Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakefs).  Create a Pull Request for your release branch.
 
 Wait until Travis says your pull request passes the tests.
 
-Returning to your local computer.  Following this [article on releasing to PyPi](http://peterdowns.com/posts/first-time-with-pypi.html), test release your release:
+Returning to your local computer.  If necessary, set up for PyPi according to this [article on releasing to PyPi](http://peterdowns.com/posts/first-time-with-pypi.html).
+
+As stated in the above article, first perform a test release:
 ```
 python setup.py register -r pypitest
 python setup.py sdist upload -r pypitest
