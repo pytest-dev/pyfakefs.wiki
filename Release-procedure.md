@@ -15,17 +15,7 @@ Run the tests:
 ./all_tests.py
 ```
 
-Git add, commit.  Tag the commit with the version:
-```
-git tag vM.mm    # Where M.mm is your version
-```
-If you have to add a commit because you re-did something, move the
-tag to the new commit using the `-f` flag:
-```
-# Needed only if you want to move a tag
-git tag -f vM.mm    # Where M.mm is your version
-git push --follow-tags
-```
+Git add, commit.
 
 Push your branch to GitHub:
 ```
@@ -52,3 +42,19 @@ python setup.py sdist upload -r pypi
 ```
 
 Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine it for some representative change present only in the new release.
+
+## Disregard the following
+
+I think that tagging is not so useful, but keep this **obsolete text** in case we change our minds.
+
+Tag the commit with the version:
+```
+git tag vM.mm    # Where M.mm is your version
+```
+If you have to add a commit because you re-did something, move the
+tag to the new commit using the `-f` flag:
+```
+# Needed only if you want to move a tag
+git tag -f vM.mm    # Where M.mm is your version
+git push --follow-tags
+```
