@@ -2,7 +2,7 @@ This article shows developers how to prepare a release for pyfakefs.  Ordinary u
 
 The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs).
 
-## Procedure
+## PyPi Procedure
 
 Decide a new version "M.mm" according to [semantic versioning](http://semver.org/).
 
@@ -43,18 +43,14 @@ python setup.py sdist upload -r pypi
 
 Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine it for some representative change present only in the new release.
 
-## Disregard the following
+## GitHub Procedure
 
-I think that tagging is not so useful, but keep this **obsolete text** in case we change our minds.
+After releasing on PyPi, also create a release on GitHub so that we have a record of the exact commit that was released.
 
-Tag the commit with the version:
-```
-git tag vM.mm    # Where M.mm is your version
-```
-If you have to add a commit because you re-did something, move the
-tag to the new commit using the `-f` flag:
-```
-# Needed only if you want to move a tag
-git tag -f vM.mm    # Where M.mm is your version
-git push --follow-tags
-```
+On GitHub, go to [Release](https://github.com/jmcgeheeiv/pyfakefs/releases).
+
+Choose a version tag of the format `vM.mm`, where M.mm is the version number.  Enter this name.
+
+Choose the release branch `version-M.mm`.  You may wonder why the tag and branch have different names that express the same thing.  This is because git tag names and branch names are often in the same name space.  With different names, _tag_ `vM.mm` and _branch_ `version-M.mm` are easily distinguished.
+
+Explain the contents of the release, and release it!
