@@ -28,6 +28,11 @@ Wait until Travis says your pull request passes the tests.
 
 Return to your local computer.  If necessary, set up for PyPi according to this [article on releasing to PyPi](http://peterdowns.com/posts/first-time-with-pypi.html).
 
+Make sure pypandoc is installed locally before registering the package:
+```
+pip install pypandoc
+```
+
 As stated in the above article, first perform a test release:
 ```
 python setup.py register -r pypitest
