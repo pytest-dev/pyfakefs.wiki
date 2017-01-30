@@ -4,7 +4,7 @@ The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs
 
 ## PyPi Procedure
 
-Decide a new version "M.mm" according to [semantic versioning](http://semver.org/).
+Decide on a new version "M.mm" according to [semantic versioning](http://semver.org/).
 
 On your local computer, clone or pull [pyfakefs](https://github.com/jmcgeheeiv/pyfakefs).  Check out a new branch `version-M.mm`.
 
@@ -22,7 +22,7 @@ Push your branch to GitHub:
 git push origin version-M.mm
 ```
 
-Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakefs).  Create a Pull Request for your release branch.
+Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakefs).  Create a _Pull Request_ for your release branch.
 
 Wait until Travis says your pull request passes the tests.
 
@@ -32,15 +32,16 @@ Make sure pypandoc is installed locally before registering the package:
 ```
 pip install pypandoc
 ```
+If the above command does not properly install pandoc on your platform, consult the [Pandoc Installation Instructions](http://pandoc.org/installing.html).
 
-As stated in the above article, first perform a test release:
+As stated in the above [PyPi setup article](http://peterdowns.com/posts/first-time-with-pypi.html), first perform a test release:
 ```
 python setup.py register -r pypitest
 python setup.py sdist upload -r pypitest
 ```
 You should get no errors, and should also now be able to see your library in the test PyPI repository.
 
-Once you've successfully uploaded to PyPI Test, perform the same steps but point to the live PyPI server instead. To register, run:
+Once you've successfully uploaded to PyPI Test, perform the same steps but point to the live PyPI server instead:
 ```
 python setup.py register -r pypi
 python setup.py sdist upload -r pypi
