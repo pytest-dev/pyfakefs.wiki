@@ -40,7 +40,7 @@ No functional code in `example.py` even hints at a fake file system.  In product
 
 ### Unit Tests and Doctests
 
-`example_test.py` contains doctests and unit tests for `example.py`.
+`example_test.py` contains unit tests for `example.py`.  `example.py` contains the doctests, as you can see above.
 
 Module `fake_filesystem_unittest` contains code that finds all real file functions and modules, and stubs these out with the fake file system functions and modules:
 
@@ -48,8 +48,8 @@ Module `fake_filesystem_unittest` contains code that finds all real file functio
 
 import os
 import unittest
-import fake_filesystem_unittest
-# The module under test is pyfakefs.example
+from pyfakefs import fake_filesystem_unittest
+# The module under test is example:
 import example
 ```
 
