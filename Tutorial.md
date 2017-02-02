@@ -99,7 +99,7 @@ class TestExample(fake_filesystem_unittest.TestCase):
 Just add `self.setUpPyfakefs()` in `setUp()`.  You need add nothing to `tearDown()`.  Write your tests as usual.  From `self.setUpPyfakefs()` to the end of your `tearDown()` method, all file operations will use the fake file system.
 
 ### `fs` Reference to the Fake File System
-`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attrbutes.  The most useful of these is `CreateFile()`.  It creates directories as required and adds content to the file, all in one convenient method:
+`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attrbutes.  The most useful of these is `CreateFile()`.  It creates a file along with directories, then adds content to the file, all in one convenient method:
 
 ```python
 
