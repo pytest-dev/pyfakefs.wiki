@@ -98,12 +98,34 @@ class TestExample(fake_filesystem_unittest.TestCase):
 
 Just add `self.setUpPyfakefs()` in `setUp()`.  You need add nothing to `tearDown()`.  Write your tests as usual.  From `self.setUpPyfakefs()` to the end of your `tearDown()` method, all file operations will use the fake file system.
 
-### `fs` Reference to the Fake File System
-`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attrbutes.  The most useful of these is `CreateFile()`.  It creates a file along with directories, then adds content to the file, all in one convenient method:
+### Convenient Helper Methods
+
+Once `setUpPyfakefs()` has been executed, your test is using the fake file system.  Now you can use the familiar Python standard file interface methods like `os.makedirs()` and `open()` to set up your test fixture.  In addition to the Python standard file methods, pyfakefs also provides helper methods you can use to set up your test fixture even more easily.
+
+#### `fs` Reference to the Fake File System and `CreateFile()`
+`setUpPyfakefs()` defines attribute `fs`, a reference to the fake file system.  This gives you access to the pyfakefs file system methods and attributes.  The most useful of these is `CreateFile()`.  It creates a file along with its requisite directories, then adds content to the file, all in one convenient method:
 
 ```python
-
-self.fs.CreateFile('/test/lots/of/nonexistent/directories/full.txt',
-contents='First line\n'
-'Second Line\n')
+class TestExample(pyfakefs.fake_filesystem_unittest.TestCase):
+    def setUp(self):
+        self.setUpPyfakefs()
+        self.fs.CreateFile('/test/lots/of/nonexistent/directories/full.txt',
+                           contents='First line\n'    # No comma here; a common mistake!
+                                    'Second Line\n')
 ```
+
+#### Copy a File from the Real File System to the Fake File System
+
+Often you have template, data or configuration files that are part of the software under test, so you need them present in the fake file system.  Module `fake_filesystem_unittest.TestCase` provides method `copyRealFile()`, which copies a file from the real file system to the fake file system where they will be available during the test.  `copyRealFile()` is based on `CreateFile()`, so it automatically creates directories as required.
+
+For example, the following code copies the real file `templates/form.txt` in the module directory to the same location in the fake file system:
+
+```python
+class TestExample(pyfakefs.fake_filesystem_unittest.TestCase):
+    templates_dirname = os.path.join(os.path.dirname(__file__), 'templates')
+    def setUp(self):
+        self.setUpPyfakefs()
+        self.copyRealFile(os.path.join(self.templates_dirname, 'form.txt'),
+                          os.path.join(self.templates_dirname, 'form.txt'))
+```
+`copyRealFile()` is available for Python 2.7 and above.
