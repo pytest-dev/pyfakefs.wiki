@@ -116,7 +116,7 @@ class TestExample(pyfakefs.fake_filesystem_unittest.TestCase):
 
 #### Copy a File from the Real File System to the Fake File System
 
-Often you have template, data or configuration files that are part of the software under test, so you need them present in the fake file system.  Module `fake_filesystem_unittest.TestCase` provides method `copyRealFile()`, which copies a file from the real file system to the fake file system where they will be available during the test.  `copyRealFile()` is based on `CreateFile()`, so it automatically creates directories as required.
+Often you have template, data or configuration files that are part of the software under test, so you need them present in the fake file system.  Module `fake_filesystem_unittest` provides method `TestCase.copyRealFile()`, which copies a file from the real file system to the fake file system where they will be available during the test.  `copyRealFile()` is based on `CreateFile()`, so it automatically creates directories as required.
 
 For example, the following code copies the real file `templates/form.txt` in the module directory to the same location in the fake file system:
 
