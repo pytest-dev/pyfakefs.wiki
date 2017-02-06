@@ -128,4 +128,3 @@ class TestExample(pyfakefs.fake_filesystem_unittest.TestCase):
         self.copyRealFile(os.path.join(self.templates_dirname, 'form.txt'),
                           os.path.join(self.templates_dirname, 'form.txt'))
 ```
-`copyRealFile()` is available for Python 2.7 and above.
