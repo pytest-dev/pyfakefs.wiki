@@ -6,11 +6,22 @@ The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs
 
 Decide on a new version "M.mm" according to [semantic versioning](http://semver.org/).
 
-On your local computer, clone or pull [pyfakefs](https://github.com/jmcgeheeiv/pyfakefs).  Check out a new branch `version-M.mm`.
+On your local computer, clone or pull [pyfakefs](https://github.com/jmcgeheeiv/pyfakefs).  Check out a new branch `version-M.mm`:
 
-Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version number.
+```
+git checkout -b version-M.mm
+```
+
+Edit `CHANGES.md` with descriptions of the new features and bug fixes.
+
+Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version number:
+
+``` python
+__version__ = 'M.mm'
+```
 
 Run the tests:
+
 ```
 ./all_tests.py
 ```
@@ -18,13 +29,16 @@ Run the tests:
 Git add, commit.
 
 Push your branch to GitHub:
+
 ```
-git push origin version-M.mm
+git push --set-upstream origin version-M.mm
 ```
+
+Wait until Travis says your branch passes the tests.
 
 Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakefs).  Create a _Pull Request_ for your release branch.
 
-Wait until Travis says your pull request passes the tests.
+Wait for Travis to say your pull request passes the tests.
 
 Return to your local computer.  If necessary, set up for PyPi according to this [article on releasing to PyPi](http://peterdowns.com/posts/first-time-with-pypi.html).
 
