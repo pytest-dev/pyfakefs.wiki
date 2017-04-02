@@ -1,4 +1,4 @@
-[README](../../) provides general documentation on pyfakefs.
+[README](../) provides general documentation on pyfakefs.
 
 This wiki contains more detailed documentation on specific subjects:
 
