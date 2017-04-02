@@ -1,4 +1,4 @@
-The pyfakefs source code contains two files that show an example of software under test and unit test for it:
+The `fake_filesystem_unittest` module automatically finds all real file functions and modules, and stubs them out with the fake file system functions and modules.  The pyfakefs source code contains files demonstrate this usage model:
 
   * `example.py` is the software under test.  In production, it uses the real file system.
   * `example_test.py` tests `example.py`.  During testing, the pyfakefs fake file system is used
