@@ -60,7 +60,11 @@ Once you've successfully uploaded to PyPI Test, perform the same steps but point
 python setup.py register -r pypi
 python setup.py sdist upload -r pypi
 ```
-
+Note: the first command may give you the error:
+```
+This API is no longer supported, instead simply upload the file.
+```
+In this case, just proceed to the second step.
 Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine it for some representative change present only in the new release.
 
 ## GitHub Procedure
