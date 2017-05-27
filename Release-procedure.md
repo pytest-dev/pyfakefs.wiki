@@ -48,14 +48,7 @@ pip install pypandoc
 ```
 If the above command does not properly install pandoc on your platform, consult the [Pandoc Installation Instructions](http://pandoc.org/installing.html).
 
-As stated in the above [PyPi setup article](http://peterdowns.com/posts/first-time-with-pypi.html), first perform a test release:
-```
-python setup.py register -r pypitest
-python setup.py sdist upload -r pypitest
-```
-You should get no errors, and should also now be able to see your library in the test PyPI repository.
-
-Once you've successfully uploaded to PyPI Test, perform the same steps but point to the live PyPI server instead:
+As described in the above [PyPi setup article](http://peterdowns.com/posts/first-time-with-pypi.html), release on PyPI:
 ```
 python setup.py register -r pypi
 python setup.py sdist upload -r pypi
@@ -65,6 +58,7 @@ Note: the first command may give you the error:
 This API is no longer supported, instead simply upload the file.
 ```
 In this case, just proceed to the second step.
+
 Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine it for some representative change present only in the new release.
 
 ## GitHub Procedure
