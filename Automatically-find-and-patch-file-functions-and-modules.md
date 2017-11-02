@@ -116,15 +116,20 @@ class TestExample(pyfakefs.fake_filesystem_unittest.TestCase):
 
 #### Copy a File from the Real File System to the Fake File System
 
-Often you have template, data or configuration files that are part of the software under test, so you need them present in the fake file system.  Module `fake_filesystem_unittest` provides method `TestCase.copyRealFile()`, which copies a file from the real file system to the fake file system where they will be available during the test.  `copyRealFile()` is based on `CreateFile()`, so it automatically creates directories as required.
+Often you have template, data or configuration files that are part of the software under test, so you need them present in the fake file system.  The class `fake_filesystem.FakeFileSystem` provides the methods `add_real_file()`, `add_real_directory()` and `add_real_paths()`, which make files and directories from the real file system accessible in the fake file system by copying them there on demand (e.g. on accessing them). The access is read-only be default.
 
-For example, the following code copies the real file `templates/form.txt` in the module directory to the same location in the fake file system:
+For example, the following code allows to access the real file `templates/form.txt` in the module directory in the same location in the fake file system:
 
 ```python
 class TestExample(pyfakefs.fake_filesystem_unittest.TestCase):
     templates_dirname = os.path.join(os.path.dirname(__file__), 'templates')
     def setUp(self):
         self.setUpPyfakefs()
-        self.copyRealFile(os.path.join(self.templates_dirname, 'form.txt'),
-                          os.path.join(self.templates_dirname, 'form.txt'))
+        # make the file accessible in the fake file system
+        self.fs.add_real_file(os.path.join(self.templates_dirname, 'form.txt'))
+
+    def testSomething(self):
+        with open(os.path.join(self.templates_dirname, 'form.txt') as f:
+            # file contents are copied to the fake file system only at this point
+            contents = f.read()
 ```
