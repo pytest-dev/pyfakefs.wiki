@@ -6,7 +6,7 @@ The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs
 
 Decide on a new version "M.mm" according to [semantic versioning](http://semver.org/).
 
-On your local computer, clone or pull [pyfakefs](https://github.com/jmcgeheeiv/pyfakefs).  Check out a new branch `version-M.mm`:
+On your local computer, clone or pull branch master of [pyfakefs](https://github.com/jmcgeheeiv/pyfakefs).  Check out a new branch `version-M.mm`:
 
 ```
 git checkout -b version-M.mm
