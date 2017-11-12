@@ -14,7 +14,7 @@ git checkout -b version-M.mm
 
 Edit `CHANGES.md` with descriptions of the new features and bug fixes.
 
-Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version number:
+Make sure that `pyfakefs/fake_filesystem.py` attribute `__version__` is the correct version number:
 
 ``` python
 __version__ = 'M.mm'
@@ -72,3 +72,31 @@ Choose a version tag of the format `vM.mm`, where M.mm is the version number.  E
 Choose the release branch `version-M.mm`.  You may wonder why the tag and branch have different names that express the same thing.  This is because git tag names and branch names are often in the same name space.  With different names, _tag_ `vM.mm` and _branch_ `version-M.mm` are easily distinguished.
 
 Explain the contents of the release, and release it!
+
+## Prepare master for the next release
+
+Return to branch master:
+```
+git checkout master
+git pull
+```
+Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version number M.nn, where nn=mm+1:
+
+``` python
+__version__ = 'M.nn'
+```
+Edit `CHANGES.md`, add the template for the upcoming release:
+```
+## Version M.nn (as yet unreleased)
+
+Python 2.6 support ceases in this version.  Having said that, it is the unit
+tests that no longer work with Python 2.6.  While not guaranteed, pyfakefs
+functional code will likely continue to work with Python 2.6.
+
+#### New Features
+
+#### Infrastructure
+
+#### Fixes
+```
+
