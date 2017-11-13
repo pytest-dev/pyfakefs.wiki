@@ -34,13 +34,32 @@ Push your branch to GitHub:
 git push --set-upstream origin version-M.mm
 ```
 
-Wait until Travis says your branch passes the tests.
+Wait until Travis and Appveyor say your branch passes the tests.
 
 Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakefs).  Create a _Pull Request_ for your release branch.
 
-Wait for Travis to say your pull request passes the tests.
+Wait for Travis and Appveyor to say your pull request passes the tests.
 
-Return to your local computer.  If necessary, set up for PyPi according to this [article on releasing to PyPi](http://peterdowns.com/posts/first-time-with-pypi.html).
+After the tests pass, accept the merge request.  Do not delete the branch.
+
+Return to your local computer.
+
+Make sure your ~/.pypirc file looks like this:
+
+```
+[distutils]
+index-servers =
+    pypi
+    pypitest
+
+[pypi]
+username:jmcgeheeiv
+password:<your password>
+
+[pypitest]
+username:jmcgeheeiv
+password:<your password>
+```
 
 Make sure pypandoc is installed locally before registering the package:
 ```
@@ -48,18 +67,12 @@ pip install pypandoc
 ```
 If the above command does not properly install pandoc on your platform, consult the [Pandoc Installation Instructions](http://pandoc.org/installing.html).
 
-As described in the above [PyPi setup article](http://peterdowns.com/posts/first-time-with-pypi.html), release on PyPI:
+Release on PyPI:
 ```
-python setup.py register -r pypi
 python setup.py sdist upload -r pypi
 ```
-Note: the first command may give you the error:
-```
-This API is no longer supported, instead simply upload the file.
-```
-In this case, just proceed to the second step.
 
-Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine it for some representative change present only in the new release.
+Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine the `CHANGES.md` file for the changes in this release.
 
 ## GitHub Procedure
 
@@ -85,13 +98,13 @@ Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version 
 ``` python
 __version__ = 'M.nn'
 ```
+
+Go to the [Appveyor Settings](https://ci.appveyor.com/project/jmcgeheeiv/pyfakefs/settings) and update
+the version number there, too.
+
 Edit `CHANGES.md`, add the template for the upcoming release:
 ```
 ## Version M.nn (as yet unreleased)
-
-Python 2.6 support ceases in this version.  Having said that, it is the unit
-tests that no longer work with Python 2.6.  While not guaranteed, pyfakefs
-functional code will likely continue to work with Python 2.6.
 
 #### New Features
 
