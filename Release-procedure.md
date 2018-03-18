@@ -1,6 +1,6 @@
-This article shows developers how to prepare a release for pyfakefs.  Ordinary users will not be interested in this article.
-
 The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs).
+
+This article shows how to prepare a release for pyfakefs (for pypi package maintainers or contributors only).
 
 ## PyPi Procedure
 
@@ -19,6 +19,13 @@ Make sure that `pyfakefs/fake_filesystem.py` attribute `__version__` is the corr
 ``` python
 __version__ = 'M.mm'
 ```
+
+Make sure that `pyfakefs/docs/conf.py` attributes `version` and `release` are set correctly:
+``` python
+version = 'M.mm'
+release = 'M.mm'
+```
+If needed, also adapt the year in the `copyright` attribute.
 
 Run the tests:
 
@@ -53,11 +60,11 @@ index-servers =
     pypitest
 
 [pypi]
-username:jmcgeheeiv
+username:<your username>
 password:<your password>
 
 [pypitest]
-username:jmcgeheeiv
+username:<your username>
 password:<your password>
 ```
 
@@ -86,6 +93,28 @@ Choose the release branch `version-M.mm`.  You may wonder why the tag and branch
 
 Explain the contents of the release, and release it!
 
+## Adapt Documentation for released version
+
+Make sure you have sphinx installed:
+```
+pip install sphinx
+```
+Create documentation:
+```
+cd pyfakefs/docs  # if pyfakefs is the master branch
+make html
+cd ../..
+```
+Check out the gh-pages branch of pyfakefs alongside the master branch if not done yet:
+```
+git clone https://github.com/jmcgeheeiv/pyfakefs -b gh-pages pyfakefs-doc
+```
+Copy the generated documentation to the release directory:
+```
+cp pyfakefs/gh-pages pyfakefs-doc/release/
+```
+Adapt the versions in `pyfakefs-doc/index.html`.
+
 ## Prepare master for the next release
 
 Return to branch master:
@@ -98,7 +127,11 @@ Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version 
 ``` python
 __version__ = 'M.nn'
 ```
-
+Edit `pyfakefs/docs/conf.py` attributes `version` and `release` accordingly:
+``` python
+version = 'M.nn'
+release = 'M.nndev'
+```
 Go to the [Appveyor Settings](https://ci.appveyor.com/project/jmcgeheeiv/pyfakefs/settings) and update
 the version number there, too.
 
@@ -113,3 +146,17 @@ Edit `CHANGES.md`, add the template for the upcoming release:
 #### Fixes
 ```
 
+## Adapt Documentation for development version
+Create documentation:
+```
+cd pyfakefs/docs
+make html
+cd ../..
+```
+Copy the generated documentation to the master directory:
+```
+cp pyfakefs/gh-pages pyfakefs-doc/master/
+```
+Make sure that new documentation files are added in git.
+Check-in and push the changes to the `gh-pages` branch. 
+Wait until the documentation is published on GitHub Pages and make sure it is rendered correctly. 
