@@ -64,22 +64,32 @@ username:<your username>
 password:<your password>
 
 [pypitest]
+repository: https://test.pypi.org/legacy/
 username:<your username>
 password:<your password>
 ```
 
-Make sure pypandoc is installed locally before registering the package:
+Make sure twine is installed and setuptools and wheel are up-to-date:
 ```
-pip install pypandoc
+pip install twine
+pip install -U setuptools
+pip install -U wheel
 ```
-If the above command does not properly install pandoc on your platform, consult the [Pandoc Installation Instructions](http://pandoc.org/installing.html).
+Create a universal wheel package:
+```
+python setup.py bdist_wheel
+```
+Release on TestPypi:
+```
+twine upload -r pypitest dist/*
+```
+Check that pyfakefs is now [live on Test PyPi](https://test.pypi.org/project/pyfakefs).  In particular, try downloading the tarball and examine the `CHANGES.md` file for the changes in this release.
 
-Release on PyPI:
+If all is fine, release on PyPI:
 ```
-python setup.py sdist upload -r pypi
+twine upload dist/*
 ```
-
-Check that pyfakefs is now [live on PyPi](https://pypi.python.org/pypi/pyfakefs).  In particular, try downloading the tarball and examine the `CHANGES.md` file for the changes in this release.
+Check again [on PyPi](https://pypi.org/project/pyfakefs).
 
 ## GitHub Procedure
 
