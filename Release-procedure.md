@@ -167,6 +167,7 @@ Copy the generated documentation to the master directory:
 ```
 cp pyfakefs/gh-pages pyfakefs-doc/master/
 ```
+Adapt the current version in `index.html` at the `gh-pages` branch root.
 Make sure that new documentation files are added in git.
 Check-in and push the changes to the `gh-pages` branch. 
 Wait until the documentation is published on GitHub Pages and make sure it is rendered correctly. 
