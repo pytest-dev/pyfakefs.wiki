@@ -1,6 +1,12 @@
-[README](../) provides general documentation on pyfakefs.
+[README](../) provides a short introduction to pyfakefs.
 
-This wiki contains more detailed documentation on specific subjects:
+The pyfakefs documentation can be found at [GitHub Pages](http://jmcgeheeiv.github.io/pyfakefs):
+  * The [Release documentation](http://jmcgeheeiv.github.io/pyfakefs/release)
+    contains usage documentation for pyfakefs and a description of the 
+    most relevent classes, methods and functions for the last version 
+    released on PyPi
+  * The [Development documentation](http://jmcgeheeiv.github.io/pyfakefs/master)
+    contains the same documentation for the current master branch
 
-* [Automatically find and patch file functions and modules](Automatically-find-and-patch-file-functions-and-modules)
-* [Release procedure](Release-procedure).  This is of interest to pyfakefs developers only.
+This wiki contains information for pyfakefs developers:
+* [Release procedure](Release-procedure)
