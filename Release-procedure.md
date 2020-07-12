@@ -14,7 +14,7 @@ git checkout -b version-M.mm
 
 Edit `CHANGES.md` with descriptions of the new features and bug fixes.
 
-Make sure that `pyfakefs/fake_filesystem.py` attribute `__version__` is the correct version number:
+Make sure that `pyfakefs/_version.py` attribute `__version__` is the correct version number:
 
 ``` python
 __version__ = 'M.mm'
