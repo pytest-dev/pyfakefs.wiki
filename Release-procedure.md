@@ -41,11 +41,11 @@ Push your branch to GitHub:
 git push --set-upstream origin version-M.mm
 ```
 
-Wait until Travis and Appveyor say your branch passes the tests.
+Wait until all tests in GitHub Actions are passed.
 
 Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakefs).  Create a _Pull Request_ for your release branch.
 
-Wait for Travis and Appveyor to say your pull request passes the tests.
+Wait for GitHub Actions to say your pull request passes the tests.
 
 After the tests pass, accept the merge request.  Do not delete the branch.
 
