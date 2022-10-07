@@ -4,12 +4,12 @@ This article shows how to prepare a release for pyfakefs (for pypi package maint
 
 ## PyPi Procedure
 
-Decide on a new version "M.mm" according to [semantic versioning](http://semver.org/).
+Decide on a new version "M.mm.pp" according to [semantic versioning](http://semver.org/).
 
-On your local computer, clone or pull branch master of [pyfakefs](https://github.com/jmcgeheeiv/pyfakefs).  Check out a new branch `version-M.mm`:
+On your local computer, clone or pull branch main of [pyfakefs](https://github.com/pytest-dev/pyfakefs).  Check out a new branch `version-M.mm`:
 
 ```
-git checkout -b version-M.mm
+git checkout -b version-M.mm.pp
 ```
 
 Edit `CHANGES.md` with descriptions of the new features and bug fixes.
@@ -17,13 +17,13 @@ Edit `CHANGES.md` with descriptions of the new features and bug fixes.
 Make sure that `pyfakefs/_version.py` attribute `__version__` is the correct version number:
 
 ``` python
-__version__ = 'M.mm'
+__version__ = 'M.mm.pp'
 ```
 
 Make sure that `pyfakefs/docs/conf.py` attributes `version` and `release` are set correctly:
 ``` python
-version = 'M.mm'
-release = 'M.mm'
+version = 'M.mm.pp'
+release = 'M.mm.pp'
 ```
 If needed, also adapt the year in the `copyright` attribute.
 
@@ -38,12 +38,12 @@ Git add, commit.
 Push your branch to GitHub:
 
 ```
-git push --set-upstream origin version-M.mm
+git push --set-upstream origin version-M.mm.pp
 ```
 
 Wait until all tests in GitHub Actions are passed.
 
-Go to the [pyfakefs project on github.com](https://github.com/jmcgeheeiv/pyfakefs).  Create a _Pull Request_ for your release branch.
+Go to the [pyfakefs project on github.com](https://github.com/pytest-dev/pyfakefs).  Create a _Pull Request_ for your release branch.
 
 Wait for GitHub Actions to say your pull request passes the tests.
 
@@ -97,9 +97,9 @@ After releasing on PyPi, also create a release on GitHub so that we have a recor
 
 On GitHub, go to [Release](https://github.com/jmcgeheeiv/pyfakefs/releases).
 
-Choose a version tag of the format `vM.mm`, where M.mm is the version number.  Enter this name.
+Choose a version tag of the format `vM.mm.pp`, where M.mm is the version number.  Enter this name.
 
-Choose the release branch `version-M.mm`.  You may wonder why the tag and branch have different names that express the same thing.  This is because git tag names and branch names are often in the same name space.  With different names, _tag_ `vM.mm` and _branch_ `version-M.mm` are easily distinguished.
+Choose the release branch `version-M.mm.pp`.  You may wonder why the tag and branch have different names that express the same thing.  This is because git tag names and branch names are often in the same name space.  With different names, _tag_ `vM.mm.pp` and _branch_ `version-M.mm.pp` are easily distinguished.
 
 Explain the contents of the release, and release it!
 
@@ -111,13 +111,13 @@ pip install sphinx
 ```
 Create documentation:
 ```
-cd pyfakefs/docs  # if pyfakefs is the master branch
+cd pyfakefs/docs  # if pyfakefs is the main branch
 make html
 cd ../..
 ```
-Check out the gh-pages branch of pyfakefs alongside the master branch if not done yet:
+Check out the gh-pages branch of pyfakefs alongside the main branch if not done yet:
 ```
-git clone https://github.com/jmcgeheeiv/pyfakefs -b gh-pages pyfakefs-doc
+git clone https://github.com/pytest-dev/pyfakefs -b gh-pages pyfakefs-doc
 ```
 Copy the generated documentation to the release directory:
 ```
@@ -125,29 +125,26 @@ cp pyfakefs/gh-pages pyfakefs-doc/release/
 ```
 Adapt the versions in `pyfakefs-doc/index.html`.
 
-## Prepare master for the next release
+## Prepare main for the next release
 
-Return to branch master:
+Return to branch main:
 ```
-git checkout master
+git checkout main
 git pull
 ```
-Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version number M.nn, where nn=mm+1:
+Edit `pyfakefs/fake_filesystem.py` attribute `__version__` with the new version number M.nn.dev0, where nn=mm+1:
 
 ``` python
-__version__ = 'M.nn'
+__version__ = 'M.nn.dev0'
 ```
 Edit `pyfakefs/docs/conf.py` attributes `version` and `release` accordingly:
 ``` python
 version = 'M.nn'
-release = 'M.nndev'
+release = 'M.nn.dev'
 ```
-Go to the [Appveyor Settings](https://ci.appveyor.com/project/jmcgeheeiv/pyfakefs/settings) and update
-the version number there, too.
-
 Edit `CHANGES.md`, add the template for the upcoming release:
 ```
-## Version M.nn (as yet unreleased)
+## Version M.nn.pp (as yet unreleased)
 
 #### New Features
 
@@ -163,9 +160,9 @@ cd pyfakefs/docs
 make html
 cd ../..
 ```
-Copy the generated documentation to the master directory:
+Copy the generated documentation to the main directory:
 ```
-cp pyfakefs/gh-pages pyfakefs-doc/master/
+cp pyfakefs/gh-pages pyfakefs-doc/main/
 ```
 Adapt the current version in `index.html` at the `gh-pages` branch root.
 Make sure that new documentation files are added in git.
