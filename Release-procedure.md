@@ -2,7 +2,7 @@ The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs
 
 This article shows how to prepare a release for pyfakefs (for pypi package maintainers or contributors only).
 
-## PyPi Procedure
+## Creating a Release Branch
 
 Decide on a new version "M.mm.pp" according to [semantic versioning](http://semver.org/).
 
