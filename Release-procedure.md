@@ -1,6 +1,7 @@
-The pyfakefs package is [released on PyPi](https://pypi.python.org/pypi/pyfakefs).
+The pyfakefs package is [in GitHub](https://github.com/pytest-dev/pyfakefs/releases) and [on PyPi](https://pypi.python.org/pypi/pyfakefs).
+The Pypi release is done automatically by the release workflow if a GitHub release is created.
 
-This article shows how to prepare a release for pyfakefs (for pypi package maintainers or contributors only).
+This article shows how to prepare a release for pyfakefs (for maintainers only).
 
 ## Creating a Release Branch
 
